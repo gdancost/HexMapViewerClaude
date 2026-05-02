@@ -36,3 +36,24 @@ function validate_player_coloring() {
 
     return "success";
 }
+
+/// @function show_game_message(text)
+/// Envia uma mensagem para obj_msg_area exibir por 2 segundos
+/// @function show_game_message(text)
+function show_game_message(text) {
+    with (obj_msg_area) {
+        msg_text      = text;
+        msg_secondary = "";
+        msg_timer     = msg_duration;
+    }
+}
+
+/// @function show_game_message_chained(text, secondary_text)
+/// Exibe text por 2s e depois exibe secondary_text indefinidamente
+function show_game_message_chained(text, secondary_text) {
+    with (obj_msg_area) {
+        msg_text      = text;
+        msg_secondary = secondary_text;
+        msg_timer     = msg_duration;
+    }
+}
