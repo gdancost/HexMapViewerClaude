@@ -4,7 +4,7 @@
   "name": "Windows",
   "option_windows_display_name": "HexMapPaint",
   "option_windows_executable_name": "${project_name}.exe",
-  "option_windows_version": "0.1.0.0",
+  "option_windows_version": "0.1.1.0",
   "option_windows_company_info": "Projeto IA Ludica",
   "option_windows_product_info": "HexMapClaude",
   "option_windows_copyright_info": "",
