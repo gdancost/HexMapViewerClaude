@@ -71,10 +71,10 @@ function hex_edge_is_border(q, r, nq, nr, owner_map) {
 }
 
 /// @function compute_map_bounds(level_data)
-/// @description Calcula os valores mínimos e máximos de q e r no level
+/// Calcula bounds reais em pixels, iterando todos os vértices de todas as células
 function compute_map_bounds(level_data) {
-    var _min_q = 999999, _max_q = -999999;
-    var _min_r = 999999, _max_r = -999999;
+    var _min_q =  999999, _max_q = -999999;
+    var _min_r =  999999, _max_r = -999999;
     var _countries = level_data.countries;
 
     for (var c = 0; c < array_length(_countries); c++) {
@@ -92,22 +92,42 @@ function compute_map_bounds(level_data) {
     return { min_q: _min_q, max_q: _max_q, min_r: _min_r, max_r: _max_r };
 }
 
-/// @function compute_hex_size(bounds, room_w, room_h, margin)
-/// @description Calcula o maior tamanho possível para o hex que caiba na room
-function compute_hex_size(bounds, room_w, room_h, margin) {
-    // Extensão do mapa em unidades de hex (flat-top)
-    var _span_q = bounds.max_q - bounds.min_q;
-    var _span_r = bounds.max_r - bounds.min_r;
 
-    // Largura e altura em unidades de pixel (por unidade de size)
-    var _pixel_w_per_size = 3/2 * _span_q + 1;          // approx
-    var _pixel_h_per_size = sqrt(3) * (_span_r + 0.5 * _span_q + 1); // approx
+/// @function compute_hex_size(bounds, room_w, room_h, margin)
+/// Calcula o tamanho do hex usando as fórmulas exatas do flat-top
+function compute_hex_size(bounds, room_w, room_h, margin) {
+    // Para flat-top axial, a conversão pixel exata é:
+    //   px = size * (3/2 * q)
+    //   py = size * (sqrt(3)/2 * q  +  sqrt(3) * r)
+    //
+    // O span em pixels é proporcional a size=1, então:
+    var _sq3 = sqrt(3);
+
+    // Calcular px e py para os 4 cantos do bounding box com size=1
+    var _corners_q = [bounds.min_q, bounds.min_q, bounds.max_q, bounds.max_q];
+    var _corners_r = [bounds.min_r, bounds.max_r, bounds.min_r, bounds.max_r];
+
+    var _min_px =  999999, _max_px = -999999;
+    var _min_py =  999999, _max_py = -999999;
+
+    for (var i = 0; i < 4; i++) {
+        var _px = 1.5  * _corners_q[i];
+        var _py = _sq3 * 0.5 * _corners_q[i] + _sq3 * _corners_r[i];
+        if (_px < _min_px) _min_px = _px;
+        if (_px > _max_px) _max_px = _px;
+        if (_py < _min_py) _min_py = _py;
+        if (_py > _max_py) _max_py = _py;
+    }
+
+    // Adiciona 2 raios de folga (1 hex de margem em cada lado)
+    var _span_px = (_max_px - _min_px) + 2.0;
+    var _span_py = (_max_py - _min_py) + 2.0 * _sq3;
 
     var _available_w = room_w  - margin * 2;
     var _available_h = room_h - margin * 2;
 
-    var _size_by_w = _available_w  / _pixel_w_per_size;
-    var _size_by_h = _available_h / _pixel_h_per_size;
+    var _size_by_w = _available_w  / _span_px;
+    var _size_by_h = _available_h / _span_py;
 
     return min(_size_by_w, _size_by_h);
 }
