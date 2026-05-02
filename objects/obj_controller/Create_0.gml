@@ -25,6 +25,8 @@ border_color      = #111111;
 border_thickness  = 3;
 fill_color_unpainted = #CCCCCC; // cor neutra para países não pintados
 
+selected_country = 0;        // índice do país atualmente focado
+keyboard_mode    = false;    // true quando o player usou as setas pela última vez
 
 
 // ── Carregar JSON ──────────────────────────────────────────────
@@ -108,9 +110,9 @@ instance_create_layer(0, 0, "UI", obj_intro);
 var _b1 = instance_create_layer(W_VPORT * 0.04, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_color1);
 var _b2 = instance_create_layer(W_VPORT * 0.09, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_color2);
 
-// Botão Verify no canto inferior direito
-//instance_create_layer(1800, 980, "UI", obj_btn_verify);
-var _bverify = instance_create_layer(W_VPORT * 0.94, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_verify);
+// Botão Terminar no canto inferior direito
+instance_create_layer(W_VPORT * 0.94, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_quit);
 // Área de mensagem — centralizada horizontalmente, mesma altura dos botões
-//var _message = instance_create_layer(W_VPORT / 2, H_VPORT - 100, "UI", obj_msg_area);
 var _message = instance_create_layer(W_VPORT * 0.50, H_VPORT - (H_VPORT * 0.09), "UI", obj_msg_area);
+// Label da fase atual
+instance_create_layer(0, 0, "UI", obj_label_phase);

@@ -37,6 +37,58 @@ function validate_player_coloring() {
     return "success";
 }
 
+
+/// @function check_map_completion()
+/// Chamada após cada pintura — só age quando o mapa estiver todo pintado
+function check_map_completion() {
+    if (obj_controller.game_state != "playing") exit;
+
+    var _result = validate_player_coloring();
+
+    // Mapa ainda incompleto — aguardar
+    if (_result == "incomplete") exit;
+
+    var _total   = get_total_levels();
+    var _is_last = (obj_controller.current_level_index == _total - 1);
+
+    if (_result == "success") {
+        obj_controller.game_state = "success_wait";
+
+        if (_is_last) {
+            show_game_message_chained(
+                "Perfeito!",
+                "Meus parabéns, você venceu o jogo!!! R = Jogar novamente   ESC = Encerrar"
+            );
+        } else {
+            show_game_message_chained(
+                "Perfeito!",
+                "R = Jogar novamente   N = Próxima fase   ESC = Encerrar"
+            );
+        }
+    } else if (_result == "fail") {
+        show_game_message("Falhou! Continue tentando.");
+    }
+}
+
+/// @function paint_country(country_id)
+/// Pinta todos os hexágonos do país informado com a cor selecionada
+/// @function paint_country(country_id)
+function paint_country(cid) {  // ← parâmetro renomeado para evitar conflito
+    if (obj_controller.game_state != "playing") exit;
+
+    var _sel = obj_controller.selected_color;
+    var _cid = cid;  // ← capturar em variável local antes do with
+
+    with (obj_hex) {
+        if (country_id == _cid) {  // ← usar _cid ao invés de other.country_id
+            painted_color = _sel;
+        }
+    }
+
+    check_map_completion();
+}
+
+
 /// @function show_game_message(text)
 /// Envia uma mensagem para obj_msg_area exibir por 2 segundos
 /// @function show_game_message(text)

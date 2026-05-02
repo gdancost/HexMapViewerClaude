@@ -1,7 +1,7 @@
 {
   "resourceType": "GMObject",
   "resourceVersion": "1.0",
-  "name": "obj_btn_verify",
+  "name": "obj_btn_quit",
   "spriteId": {
     "name": "spr_hex",
     "path": "sprites/spr_hex/spr_hex.yy",

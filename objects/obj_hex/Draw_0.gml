@@ -17,6 +17,7 @@ for (var i = 0; i < 6; i++) {
     _vy[i] = _corner.y;
 }
 
+
 // ── Preenchimento ──────────────────────────────────────────────
 draw_set_color(_fill);
 draw_set_alpha(1);
@@ -27,6 +28,22 @@ for (var i = 0; i < 6; i++) {
 }
 draw_vertex(_vx[0], _vy[0]);
 draw_primitive_end();
+
+// ── Destaque do país selecionado via teclado ───────────────────
+if (obj_controller.keyboard_mode
+&&  country_id == obj_controller.selected_country) {
+
+    draw_set_color(#FFFFFF);
+    draw_set_alpha(0.35);
+    draw_primitive_begin(pr_trianglefan);
+    draw_vertex(x, y);
+    for (var i = 0; i < 6; i++) {
+        draw_vertex(_vx[i], _vy[i]);
+    }
+    draw_vertex(_vx[0], _vy[0]);
+    draw_primitive_end();
+    draw_set_alpha(1);
+}
 
 // ── Bordas aresta por aresta ───────────────────────────────────
 var _dirs = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];

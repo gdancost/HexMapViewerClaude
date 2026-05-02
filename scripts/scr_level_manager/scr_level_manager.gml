@@ -9,7 +9,7 @@ function load_level(level_index) {
     // Destruir botões e msg_area existentes
     with (obj_btn_color1)  instance_destroy();
     with (obj_btn_color2)  instance_destroy();
-    with (obj_btn_verify)  instance_destroy();
+    with (obj_btn_quit)  instance_destroy();
     with (obj_msg_area)    instance_destroy();
 
     // Limpar owner_map anterior
@@ -84,7 +84,7 @@ function load_level(level_index) {
         // ── Recriar botões e área de mensagem ──────────────────
         instance_create_layer(W_VPORT * 0.04, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_color1);
         instance_create_layer(W_VPORT * 0.09, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_color2);
-        instance_create_layer(W_VPORT * 0.94, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_verify);
+        instance_create_layer(W_VPORT * 0.94, H_VPORT - (H_VPORT * 0.09), "UI", obj_btn_quit);
         instance_create_layer(W_VPORT * 0.50, H_VPORT - (H_VPORT * 0.09), "UI", obj_msg_area);
 
         // Resetar estado
